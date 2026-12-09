@@ -69,6 +69,7 @@ def main():
         run("dashtracker-tests", ["npm", "run", "test:tracker"], FRONTEND)
         run("text-talents-tests", ["npm", "run", "test:text-talents"], FRONTEND)
         run("alfred-tests", ["npm", "run", "test:alfred"], FRONTEND)
+        run("talent-contact-tests", ["npm", "run", "test:talent-contact"], FRONTEND)
         run("frontend-build", ["npm", "run", "build"], FRONTEND)
 
         def check_types(code, output):

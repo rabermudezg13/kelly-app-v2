@@ -101,3 +101,13 @@ No API/schema changes or command execution. See ALFRED.md.
 
 ## Scanner manual naming — 2026-11-11
 Scanner in recruiter Onboarding Tracker processes photos/PDFs locally. The user enters the candidate name; Drug Screening uses Name Drug Screening.pdf. Education/RFPI keep their existing filenames. The previous OCR endpoint, message bridge, frontend reader and server model/worker/startup hooks have been removed. No Torch/Transformers/SentencePiece dependencies or model downloads remain in the backend. Smart Capture browser-local OCR is independent and unchanged. See DRUG_SCREEN_OCR.md for removal context.
+
+## Talent Contact
+
+Shared lazy panel in seven dashboards. The panel imports the OCR module only after
+an image is pasted or opened. Tesseract uses its classic engine in a browser
+worker with same-origin static assets. Recognition work is bounded and canceled
+when the panel closes or a new image replaces the old one. Image and contact data
+are held in component memory. The user reviews an editable table and explicitly
+copies both HTML and plain text for Teams. No API calls or data persistence are
+needed for the contact workflow.

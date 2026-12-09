@@ -22,3 +22,6 @@ if(!model||hash(model)!==expected){
  await writeFile(path,model)
 }
 console.log('Local Smart Capture assets ready (model checksum verified).')
+await mkdir(new URL('legacy-lang/',assets),{recursive:true})
+await cp(new URL('node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz',root),
+  new URL('legacy-lang/eng.traineddata.gz',assets))
