@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Payrate en la cuadrícula de My workspace
+- Estado: verificado localmente.
+- Objetivo y cambios: colocar Payrate como una tarjeta de copia en My workspace de Alfred en los siete dashboards. La tarjeta participa en la búsqueda y se muestra con las preferencias guardadas.
+- Verificación: Chrome comprobó la ubicación, la búsqueda, el cambio de grupo, la fórmula exacta en el portapapeles y el respaldo manual. Harness completo aprobado, con cero diagnósticos TypeScript nuevos.
+- Pendiente: verificar el despliegue en producción.
+- Referencia: rama `codex/alfred-payrate-workspace`, corrección del PR #29.
+
 ## 2026-12-09 — Botón Payrate en Alfred
 - Estado: implementado y verificado localmente en Chrome.
 - Objetivo y motivo: copiar en un clic la fórmula de Payrate para la columna U de la fila actual desde Alfred en los siete dashboards.

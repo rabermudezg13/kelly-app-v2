@@ -2,6 +2,11 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Ubicación de Payrate
+- Plan y alcance: mover la acción integrada a la cuadrícula de My workspace para los siete roles. Comprobar ubicación con preferencias nuevas y guardadas, búsqueda y texto exacto.
+- Estado: harness y Chrome local aprobados. Pendiente desplegar esta corrección. El PR #29 se publicó en `9a39bfe` con la ubicación inicial en la cabecera.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--payrate-en-la-cuadrícula-de-my-workspace).
+
 ## 2026-12-09 — Payrate en Alfred
 - Plan y alcance: añadir un botón fijo al panel compartido de los siete roles y reutilizar el copiado de Alfred. Criterios: fórmula idéntica a la solicitada, acceso con preferencias existentes y opción manual cuando el portapapeles esté bloqueado.
 - Estado: implementado en `codex/alfred-payrate`. Harness completo y comprobaciones de Chrome con datos ficticios aprobados. Integración y verificación en producción pendientes.
