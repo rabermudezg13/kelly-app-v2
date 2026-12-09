@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Estilo de la tabla de Talent Contact para Teams
+- Estado: verificado localmente.
+- Cambios: encabezado verde con el nombre, bordes suaves, etiquetas alineadas y motivo resaltado. La tabla sigue ocupando cinco filas y conserva la versión en texto plano.
+- Verificación: harness completo aprobado. Chrome renderizó el HTML leído del portapapeles y verificó los estilos, el espacio, los datos de contacto y el escenario sin celular.
+- Pendiente: comprobar la versión publicada. El pegado en un chat real de Teams no se probó.
+- Referencia: rama `codex/talent-contact-teams-format`.
+
 ## 2026-12-09 — Celular y correo en Talent Contact
 - Estado: verificado localmente.
 - Cambios: lectura exclusiva de Cell Phone/Mobile, incluso con selección azul. El campo queda vacío si no se puede leer. El correo se relee en dos recortes y se avisa si las lecturas válidas difieren.

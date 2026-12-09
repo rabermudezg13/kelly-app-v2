@@ -2,8 +2,12 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Tabla para Teams
+- Plan y estado: mejorar el diseño de cinco filas sin ampliar el contenido. Chrome verificó el encabezado verde, motivo, exactitud y respaldo de texto. Harness completo aprobado. Despliegue en verificación.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--estilo-de-la-tabla-de-talent-contact-para-teams).
+
 ## 2026-12-09 — Lectura de celular y correo en Talent Contact
-- Plan y estado: reproducir lectura incorrecta con captura ficticia, leer solo la columna de celular y comparar recortes de correo antes de copiar. Chrome y harness completo aprobados. Despliegue en verificación.
+- Plan y estado: reproducir lectura incorrecta con captura ficticia, leer solo la columna de celular y comparar recortes de correo antes de copiar. Chrome y harness completo aprobados. PR #35 integrado en `a7d60db`.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--celular-y-correo-en-talent-contact).
 
 ## 2026-12-09 — DOB en PC List

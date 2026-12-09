@@ -39,10 +39,12 @@ test('uses profile ID and leaves phone blank when the mobile number is missing',
 })
 
 test('creates plain text and an escaped table including the contact reason', () => {
-  const result = formatContact(parseContact(''), 'Follow up <today>\nCall & confirm')
+  const result = formatContact({...parseContact(''), fullName: 'Avery & Reed'}, 'Follow up <today>\nCall & confirm')
   assert.match(result.text, /Reason: Follow up <today>\nCall & confirm$/)
   assert.equal(result.html.match(/<tr>/g).length, 5)
-  assert.match(result.html, /<table cellpadding="2".*Reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
+  assert.match(result.html, /<th colspan="2"[^>]*bgcolor="#17604b"[^>]*>Avery &amp; Reed<\/th>/)
+  assert.match(result.html, />Reason<\/th><td bgcolor="#eaf5ef"/)
+  assert.match(result.html, /<table cellpadding="3".*Reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
 })
 
 test('keeps separate crop bounds when a highlighted cell is absent from the OCR words', () => {
