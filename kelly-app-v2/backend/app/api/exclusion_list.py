@@ -7,10 +7,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
-from datetime import datetime
+from datetime import date, datetime
+from math import isfinite
+from numbers import Real
 import pandas as pd
 import io
 from dateutil import parser
+from openpyxl.utils.datetime import MAC_EPOCH, WINDOWS_EPOCH, from_excel
 
 from app.database import get_db
 from app.models.exclusion_list import ExclusionList
@@ -25,7 +28,7 @@ class ExclusionListItem(BaseModel):
     id: int
     name: str
     code: Optional[str] = None
-    dob: Optional[datetime] = None
+    dob: Optional[date] = None
     ssn: Optional[str] = None
     notes: Optional[str] = None
     created_at: datetime
@@ -101,6 +104,36 @@ def search_pc_list_bulk(
         ]
     }
 
+def parse_excel_dob(value: object, epoch: datetime) -> date | None:
+    """Read a calendar date or an Excel day serial in the workbook's date system."""
+    if pd.isna(value) or isinstance(value, bool):
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        if isinstance(value, str):
+            value = value.strip()
+            if value.isascii() and value.isdigit() and len(value) == 8:
+                return datetime.strptime(value, "%Y%m%d").date()
+            try:
+                value = float(value)
+            except ValueError:
+                # A partial date must not inherit today's month, day, or year.
+                first = parser.parse(value, default=datetime(2000, 1, 1)).date()
+                second = parser.parse(value, default=datetime(2004, 2, 2)).date()
+                return first if first == second else None
+        if isinstance(value, Real) and isfinite(value) and value >= 1:
+            if epoch == WINDOWS_EPOCH and 60 <= value < 61:
+                return None  # Excel reserves this serial for the nonexistent February 29, 1900.
+            converted = from_excel(float(value), epoch=epoch)
+            return converted.date() if isinstance(converted, datetime) else None
+    except (ValueError, OverflowError):
+        return None
+    return None
+
+
 @router.post("/upload", status_code=status.HTTP_200_OK)
 async def upload_exclusion_list(
     file: UploadFile = File(...),
@@ -111,7 +144,8 @@ async def upload_exclusion_list(
     Upload Excel file with exclusion list
     Expected columns: name, Code, DOB, SSN
     """
-    if not file.filename.endswith(('.xlsx', '.xls')):
+    filename = (file.filename or '').lower()
+    if not filename.endswith(('.xlsx', '.xls')):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="File must be an Excel file (.xlsx or .xls)"
@@ -120,7 +154,12 @@ async def upload_exclusion_list(
     try:
         # Read Excel file
         contents = await file.read()
-        df = pd.read_excel(io.BytesIO(contents))
+        with pd.ExcelFile(io.BytesIO(contents)) as workbook:
+            if workbook.engine == 'xlrd':
+                epoch = MAC_EPOCH if workbook.book.datemode == 1 else WINDOWS_EPOCH
+            else:
+                epoch = workbook.book.epoch
+            df = workbook.parse()
         
         # Normalize column names (case-insensitive)
         df.columns = df.columns.str.strip().str.lower()
@@ -134,9 +173,8 @@ async def upload_exclusion_list(
                 detail=f"Missing required columns: {', '.join(missing_columns)}"
             )
         
-        # Clear existing exclusion list
+        # Replace the existing list only if the new rows can be committed.
         db.query(ExclusionList).delete()
-        db.commit()
         
         # Process and insert rows
         added_count = 0
@@ -159,20 +197,8 @@ async def upload_exclusion_list(
                 ssn = str(row.get('ssn', '')).strip() if pd.notna(row.get('ssn')) else None
                 ssn = ssn if ssn and ssn != 'nan' else None
                 
-                # Parse DOB
-                dob = None
-                if pd.notna(row.get('dob')):
-                    try:
-                        dob_value = row.get('dob')
-                        if isinstance(dob_value, str):
-                            dob = parser.parse(dob_value).date()
-                        elif hasattr(dob_value, 'date'):
-                            dob = dob_value.date()
-                        else:
-                            dob = pd.to_datetime(dob_value).date()
-                    except:
-                        pass
-                
+                dob = parse_excel_dob(row.get('dob'), epoch)
+
                 # Create exclusion list item
                 exclusion_item = ExclusionList(
                     name=name_upper,
@@ -194,6 +220,9 @@ async def upload_exclusion_list(
             "errors": errors if errors else None
         }
         
+    except HTTPException:
+        db.rollback()
+        raise
     except Exception as e:
         db.rollback()
         raise HTTPException(

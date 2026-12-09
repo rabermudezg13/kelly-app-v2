@@ -340,7 +340,7 @@ function AdminDashboard() {
                         <tr key={item.id} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-100'}>
                           <td className="py-2 px-3">{item.name}</td>
                           <td className="py-2 px-3">{item.code || '-'}</td>
-                          <td className="py-2 px-3">{item.dob ? new Date(item.dob).toLocaleDateString() : '-'}</td>
+                          <td className="py-2 px-3">{item.dob ? new Date(item.dob).toLocaleDateString('en-US', { timeZone: 'UTC' }) : '-'}</td>
                           <td className="py-2 px-3">{item.ssn || '-'}</td>
                         </tr>
                       ))}

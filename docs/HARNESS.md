@@ -107,3 +107,9 @@ verify that all seven dashboards open the lazy panel and do not fetch OCR assets
 before the first image. Paste a profile capture, check all editable fields, add a
 reason, and read back the two clipboard formats. Check that leaving the tab
 clears the draft. Use fictitious identities in fixtures and reports.
+
+## PC List: DOB
+
+Las pruebas backend cargan archivos .xlsx ficticios en SQLite con los calendarios
+1900 y 1904. Verifican números de serie, fechas formateadas, texto, vacíos,
+búsquedas y conservación de la lista anterior ante un fallo al guardar.
