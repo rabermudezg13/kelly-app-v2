@@ -2,9 +2,14 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Nombre y tabla compacta de Talent Contact
+- Plan: tomar el nombre grande junto al número de Bullhorn, probar iniciales J e I, y copiar una tabla de cinco filas con un campo de nombre completo.
+- Estado: Chrome aprobó la captura de referencia y dos capturas ficticias con J e I. El portapapeles conserva nombre, datos de contacto y motivo. Despliegue en verificación.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--nombre-del-encabezado-y-tabla-compacta).
+
 ## 2026-12-09 — Talent Contact
 - Plan y aceptación: reutilizar los recursos de Smart Capture con OCR clásico, validar los cinco campos contra la captura y comprobar edición, motivo, copiado para Teams y carga diferida en los siete roles.
-- Estado: PR #31 integrado en `2bc32ef`. La prueba de un perfil ficticio detectó una confusión de letras en el correo. La segunda lectura de la columna corrigió el resultado en Chrome local. Chrome confirmó los cinco valores exactos de la captura y el contenido HTML/texto del portapapeles. Harness completo aprobado y acceso comprobado en siete dashboards con perfiles ficticios. Sin pruebas dentro de un chat real de Teams.
+- Estado: PR #31 integrado en `2bc32ef`. La prueba de un perfil ficticio detectó una confusión de letras en el correo. El PR #32 corrigió la lectura y se publicó en `e5b47e5`. El dashboard Staff publicado pasó la prueba con sesión simulada, perfil ficticio, cinco campos exactos y copia del motivo. Railway /health respondió healthy. Chrome confirmó los cinco valores exactos de la captura y el contenido HTML/texto del portapapeles. Harness completo aprobado y acceso comprobado en siete dashboards con perfiles ficticios. Sin pruebas dentro de un chat real de Teams.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--talent-contact-para-teams).
 
 ## 2026-12-09 — Ubicación de Payrate

@@ -1,7 +1,6 @@
 export const fields = [
   ['bhNumber', 'BH Number'],
-  ['firstName', 'First Name'],
-  ['lastName', 'Last Name'],
+  ['fullName', 'Name'],
   ['phone', 'Phone'],
   ['email', 'Email'],
 ] as const
@@ -17,7 +16,7 @@ export function readLayout(tsv: string) {
       ? [{x: Number(left), y: Number(top), width: Number(width), height: Number(height), text: text.trim()}]
       : []
   }).sort((a, b) => a.x - b.x)
-  const labels = ['id', 'ksn id', 'first name', 'last name', 'preferred name', 'cell phone', 'home phone', 'personal email']
+  const labels = ['id', 'ksn id', 'first name', 'last name', 'cell phone', 'home phone', 'personal email']
   const headers = words.flatMap(word => {
     const suffix = words.find(other => other.x >= word.x + word.width - 1 &&
       other.x - word.x - word.width < word.height && Math.abs(word.y - other.y) < word.height * .55)
@@ -48,16 +47,33 @@ export function readLayout(tsv: string) {
   const firstHeader = row[0]
   const headerId = firstHeader && words.filter(word => /^\d{5,12}$/.test(word.text) &&
     word.y + word.height <= firstHeader.y && firstHeader.y - word.y < firstHeader.height * 7 &&
-    word.height > firstHeader.height * 1.2).sort((a, b) => b.height - a.height)[0]?.text
+    word.height > firstHeader.height * 1.2).sort((a, b) => b.height - a.height)[0]
+  const nameWords: Word[] = []
+  if (headerId) {
+    const line = words.filter(word => word.x >= headerId.x + headerId.width &&
+      Math.abs(word.y + word.height / 2 - headerId.y - headerId.height / 2) < headerId.height * .45 &&
+      word.height >= headerId.height * .6)
+    for (const word of line) {
+      const previous = nameWords[nameWords.length - 1] ?? headerId
+      const gap = word.x - previous.x - previous.width
+      if (gap > headerId.height * (nameWords.length ? 1 : 5)) break
+      if (word.text === 'in' && nameWords.length >= 2) break
+      if (!isNameWord(word.text)) {
+        if (nameWords.length) break
+        continue
+      }
+      nameWords.push(word)
+    }
+    // Bullhorn places single-letter social icons immediately after the name.
+    while (nameWords.length > 2 && /^[A-Z]$/.test(nameWords[nameWords.length - 1].text)) nameWords.pop()
+  }
   const contact: Contact = {
-    bhNumber: headerId || id,
-    firstName: value('first name'),
-    lastName: value('last name'),
+    bhNumber: headerId?.text || id,
+    fullName: parseName(nameWords.map(word => word.text).join(' ')),
     phone: parsePhone(value('cell phone')) || parsePhone(value('home phone')),
     email: parseEmail(value('personal email')),
   }
-  function bounds(label: string) {
-    const column = columnWords(label)
+  function bounds(column: Word[]) {
     if (!column.length) return undefined
     return {
       left: Math.min(...column.map(word => word.x)),
@@ -66,7 +82,21 @@ export function readLayout(tsv: string) {
       bottom: Math.max(...column.map(word => word.y + word.height)),
     }
   }
-  return {contact, emailBounds: bounds('personal email'), phoneBounds: bounds('home phone') ?? bounds('cell phone')}
+  return {
+    contact,
+    nameBounds: bounds(nameWords),
+    emailBounds: bounds(columnWords('personal email')),
+    phoneBounds: bounds(columnWords('home phone')) ?? bounds(columnWords('cell phone')),
+  }
+}
+
+function isNameWord(word: string) {
+  return /^\p{L}[\p{L}\p{M}.'’\p{Pd}]*$/u.test(word)
+}
+
+export function parseName(text: string) {
+  const words = text.trim().split(/\s+/)
+  return words.length >= 2 && words.every(isNameWord) ? words.join(' ') : ''
 }
 
 export function parsePhone(text: string) {
@@ -79,13 +109,13 @@ export function parseEmail(text: string) {
 }
 
 export function formatContact(contact: Contact, reason: string) {
-  const rows = [...fields.map(([field, label]) => [label, contact[field].trim()]), ['Contact reason', reason.trim()]]
+  const rows = [...fields.map(([field, label]) => [label, contact[field].trim()]), ['Reason', reason.trim()]]
   const escape = (value: string) => value.replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[char]!).replace(/\r?\n/g, '<br>')
   return {
     text: rows.map(([label, value]) => `${label}: ${value}`).join('\n'),
-    html: `<table border="1" cellpadding="6"><tbody>${rows.map(([label, value]) =>
-      `<tr><th scope="row">${label}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>`,
+    html: `<table cellpadding="2" cellspacing="0" style="font-size:12px;line-height:1.2"><tbody>${rows.map(([label, value]) =>
+      `<tr><th scope="row" align="left">${label}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>`,
   }
 }

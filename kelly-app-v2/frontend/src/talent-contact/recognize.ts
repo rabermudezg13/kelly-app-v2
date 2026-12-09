@@ -1,5 +1,5 @@
 import { createWorker, OEM, PSM } from 'tesseract.js'
-import { parseEmail, parsePhone, readLayout, type Contact } from './core'
+import { parseEmail, parseName, parsePhone, readLayout, type Contact } from './core'
 
 export async function recognizeContact(file: File, signal: AbortSignal) {
   let worker: Awaited<ReturnType<typeof createWorker>> | undefined
@@ -51,10 +51,10 @@ export async function recognizeContact(file: File, signal: AbortSignal) {
         worker = created
         await worker.setParameters({tessedit_pageseg_mode: PSM.SPARSE_TEXT})
         const {data} = await worker.recognize(canvas, {}, {tsv: true, text: false})
-        const {contact, emailBounds, phoneBounds} = readLayout(data.tsv ?? '')
+        const {contact, nameBounds, emailBounds, phoneBounds} = readLayout(data.tsv ?? '')
         async function recognizeLine(
           {left, top, right, bottom}: NonNullable<typeof emailBounds>,
-          whitelist: string,
+          whitelist = '',
         ) {
           const crop = document.createElement('canvas')
           crop.width = right - left + 24
@@ -69,6 +69,10 @@ export async function recognizeContact(file: File, signal: AbortSignal) {
             tessedit_char_whitelist: whitelist,
           })
           return (await created.recognize(crop)).data.text
+        }
+        if (nameBounds) {
+          const name = await recognizeLine(nameBounds)
+          contact.fullName = parseName(name) || contact.fullName
         }
         if (emailBounds) {
           const email = await recognizeLine(emailBounds, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@._%+-')
