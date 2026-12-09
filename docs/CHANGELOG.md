@@ -15,6 +15,14 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Fechas de nacimiento en PC List
+- Estado: verificado localmente.
+- Causa y cambio: los números de serie de Excel se interpretaban como nanosegundos desde 1970. Se convierten con el calendario 1900 o 1904 del libro, se devuelven como fechas sin hora y se muestran con el mismo día en Admin y PC List.
+- Importación: se admiten fechas de Excel, texto válido y números de serie, incluso en archivos .xls. Los datos incompletos se dejan vacíos y un fallo al guardar conserva la lista anterior.
+- Verificación: harness completo aprobado, incluidos los resultados de búsqueda y la importación de fechas ficticias con ambos calendarios. Se probó también .xls en ambos calendarios.
+- Pendientes: verificar despliegue. Para recuperar los DOB históricos que ya se guardaron como 1970 se necesita el Excel original.
+- Referencia: rama `codex/pc-list-dob`.
+
 ## 2026-12-09 — Nombre del encabezado y tabla compacta
 - Estado: verificado localmente.
 - Cambios: Talent Contact toma el nombre completo junto al número grande de Bullhorn y lo relee en un recorte con el mismo OCR clásico. La tabla de Teams agrupa nombre y apellido en una sola fila y usa menos espacio entre celdas.

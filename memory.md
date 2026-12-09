@@ -2,9 +2,14 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — DOB en PC List
+- Plan: reproducir la conversión de números de serie Excel a 1970, verificar ambos calendarios y confirmar que las búsquedas muestran cada fecha original.
+- Estado: corregido en rama `codex/pc-list-dob`. Harness completo y pruebas .xls en SQLite con datos ficticios aprobados. Para recuperar registros ya afectados se requiere el Excel original.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--fechas-de-nacimiento-en-pc-list).
+
 ## 2026-12-09 — Nombre y tabla compacta de Talent Contact
 - Plan: tomar el nombre grande junto al número de Bullhorn, probar iniciales J e I, y copiar una tabla de cinco filas con un campo de nombre completo.
-- Estado: Chrome aprobó la captura de referencia y dos capturas ficticias con J e I. El portapapeles conserva nombre, datos de contacto y motivo. Despliegue en verificación.
+- Estado: Chrome aprobó la captura de referencia y dos capturas ficticias con J e I. El portapapeles conserva nombre, datos de contacto y motivo. PR #33 integrado en `6df0e64`. Vercel publicó la corrección. Chrome comprobó J e I y la tabla compacta en el dashboard publicado con perfiles ficticios. El backend respondió healthy.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--nombre-del-encabezado-y-tabla-compacta).
 
 ## 2026-12-09 — Talent Contact

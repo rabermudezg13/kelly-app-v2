@@ -112,3 +112,12 @@ are held in component memory. The full name comes from the large Bullhorn
 header beside the ID. The user reviews an editable table and explicitly copies
 a compact HTML table and plain text for Teams. No API calls or data persistence are
 needed for the contact workflow.
+
+## Fechas de nacimiento en PC List
+
+La carga de Excel de Admin interpreta números de serie con el calendario del
+libro y valida que las fechas en texto estén completas. El API usa el formato
+`YYYY-MM-DD` para DOB. La lista anterior se reemplaza en una sola transacción.
+Para recuperar fechas mal guardadas por una importación anterior, se vuelve a
+cargar el archivo original completo. El valor 1/1/1970 por sí solo no permite
+distinguir un error histórico de una fecha real.
