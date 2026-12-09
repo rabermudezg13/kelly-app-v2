@@ -15,6 +15,14 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Botón Payrate en Alfred
+- Estado: implementado y verificado localmente en Chrome.
+- Objetivo y motivo: copiar en un clic la fórmula de Payrate para la columna U de la fila actual desde Alfred en los siete dashboards.
+- Cambios: botón compartido en la cabecera de Alfred, con el mismo aviso de copia y opción de copia manual que las acciones personales. Disponible con grupos guardados y durante la búsqueda.
+- Verificación: `python scripts/verify.py` completo aprobado, incluidas seis pruebas de Alfred, build y cero diagnósticos TypeScript nuevos. Chrome comprobó el texto exacto en el portapapeles, el copiado de una acción personal y la copia manual ante permiso denegado, con perfiles ficticios y vistas de escritorio y 390 px.
+- Pendientes: integración y verificación en producción.
+- Referencia: rama `codex/alfred-payrate`.
+
 ## 2026-10-18 — Kelly Smart Capture (primera versión)
 - Estado: PR #13 en borrador; preview Vercel READY para `1eaadeb0`. No integrado en producción.
 - Cambios: pestaña independiente de reclutadores, pegar/abrir imagen/capturar pantalla,

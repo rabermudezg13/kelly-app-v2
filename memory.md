@@ -1,6 +1,11 @@
 # Memoria del proyecto — Kelly App v2
 
-Última actualización: 2026-10-28 (America/New_York).
+Última actualización: 2026-12-09 (America/New_York).
+
+## 2026-12-09 — Payrate en Alfred
+- Plan y alcance: añadir un botón fijo al panel compartido de los siete roles y reutilizar el copiado de Alfred. Criterios: fórmula idéntica a la solicitada, acceso con preferencias existentes y opción manual cuando el portapapeles esté bloqueado.
+- Estado: implementado en `codex/alfred-payrate`. Harness completo y comprobaciones de Chrome con datos ficticios aprobados. Integración y verificación en producción pendientes.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--botón-payrate-en-alfred).
 
 ## Estado actual — 2026-10-28
 - Drug Screening OCR: PR #24 (`3c738de`), 57 pruebas/CI PASS; web READY y backend SUCCESS. Modelo listo confirmado en log 2026-10-28 19:03:44 UTC (15:03 Miami). Inferencia autenticada de producción todavía no ejercitada; reconocimiento real probado localmente.

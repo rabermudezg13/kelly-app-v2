@@ -12,6 +12,10 @@ edit/delete buttons, create/rename/delete groups, search, and choose 3–6 deskt
 columns (responsive 3/2 on smaller screens). Native dialogs support Escape,
 focus trapping/return; edits are visible and keyboard accessible.
 
+The Payrate button in the Alfred header copies the Excel formula for the
+education level in column U of the current row. It is available to all seven
+roles, including users with saved groups or imported backups.
+
 Preferences live under kelly:alfred:v1:<encoded user ID>, with normalized email
 only when ID is unavailable. No shared anonymous key. This is browser-local
 preference isolation, not server authorization or encrypted storage. Clearing
