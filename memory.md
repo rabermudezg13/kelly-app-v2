@@ -2,8 +2,12 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Hora de Miami en Talent Contact
+- Plan y estado: añadir la hora del clic en Copy for Teams a la tabla de cinco filas y al texto plano. Verificado en Chrome con hora de Tokio, cruce de fecha y copia manual. Pendiente verificar el despliegue.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--fecha-y-hora-de-miami-en-la-tabla-de-teams).
+
 ## 2026-12-09 — Tabla para Teams
-- Plan y estado: mejorar el diseño de cinco filas sin ampliar el contenido. Chrome verificó el encabezado verde, motivo, exactitud y respaldo de texto. Harness completo aprobado. Despliegue en verificación.
+- Plan y estado: mejorar el diseño de cinco filas sin ampliar el contenido. Chrome verificó el encabezado verde, motivo, exactitud y respaldo de texto. Harness completo aprobado. PR #36 integrado en `a18a094` y desplegado en Vercel. Chrome comprobó la tabla de producción, el celular seleccionado, el celular ausente y el correo con alias usando datos ficticios. El pegado en un chat real de Teams quedó sin probar.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--estilo-de-la-tabla-de-talent-contact-para-teams).
 
 ## 2026-12-09 — Lectura de celular y correo en Talent Contact

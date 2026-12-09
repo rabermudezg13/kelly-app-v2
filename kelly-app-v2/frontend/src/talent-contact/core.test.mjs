@@ -39,10 +39,10 @@ test('uses profile ID and leaves phone blank when the mobile number is missing',
 })
 
 test('creates plain text and an escaped table including the contact reason', () => {
-  const result = formatContact({...parseContact(''), fullName: 'Avery & Reed'}, 'Follow up <today>\nCall & confirm')
+  const result = formatContact({...parseContact(''), fullName: 'Avery & Reed'}, 'Follow up <today>\nCall & confirm', new Date('2026-12-10T01:45:00Z'))
   assert.match(result.text, /Reason: Follow up <today>\nCall & confirm$/)
   assert.equal(result.html.match(/<tr>/g).length, 5)
-  assert.match(result.html, /<th colspan="2"[^>]*bgcolor="#17604b"[^>]*>Avery &amp; Reed<\/th>/)
+  assert.match(result.html, /<th colspan="2"[^>]*bgcolor="#17604b"[^>]*>Avery &amp; Reed<br>.*12\/09\/2026, 08:45 PM Miami time<\/span><\/th>/)
   assert.match(result.html, />Reason<\/th><td bgcolor="#eaf5ef"/)
   assert.match(result.html, /<table cellpadding="3".*Reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
 })
@@ -59,7 +59,7 @@ test('preserves phone prefixes and valid email punctuation in both clipboard for
   const email = parseEmail("j.o'neill+pc@EXAMPLE.test")
   assert.equal(phone, '+12025550148')
   assert.equal(email, "j.o'neill+pc@EXAMPLE.test")
-  const result = formatContact({...parseContact(''), phone, email}, 'Test')
+  const result = formatContact({...parseContact(''), phone, email}, 'Test', new Date('2026-07-01T13:05:00Z'))
   assert.match(result.text, /Phone: \+12025550148\nEmail: j\.o'neill\+pc@EXAMPLE\.test/)
   assert.ok(result.html.includes('>+12025550148</td>'))
   assert.ok(result.html.includes('>j.o&#39;neill+pc@EXAMPLE.test</td>'))
@@ -68,4 +68,17 @@ test('preserves phone prefixes and valid email punctuation in both clipboard for
 test('reads columns labeled Mobile Phone as the mobile number', () => {
   const mobile = headings.map(([x, text]) => x === 430 ? [x, 'Mobile'] : x === 463 ? [478, text] : [x, text])
   assert.equal(parseContact(tsv([[40,12,mobile], [62,13,values]])).phone, '+12025550148')
+})
+
+test('copies the Miami date and 12-hour time in both formats across DST', () => {
+  for (const [utc, expected] of [
+    ['2026-07-01T04:05:00Z', '07/01/2026, 12:05 AM Miami time'],
+    ['2026-07-01T13:05:00Z', '07/01/2026, 09:05 AM Miami time'],
+    ['2026-12-10T01:45:00Z', '12/09/2026, 08:45 PM Miami time'],
+  ]) {
+    const {text, html} = formatContact(parseContact(''), 'Test', new Date(utc))
+    assert.equal(text.split('\n')[0], expected)
+    assert.ok(html.includes(expected))
+    assert.equal(html.match(/<tr>/g).length, 5)
+  }
 })
