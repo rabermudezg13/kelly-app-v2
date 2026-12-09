@@ -16,7 +16,7 @@ export function readLayout(tsv: string) {
       ? [{x: Number(left), y: Number(top), width: Number(width), height: Number(height), text: text.trim()}]
       : []
   }).sort((a, b) => a.x - b.x)
-  const labels = ['id', 'ksn id', 'first name', 'last name', 'cell phone', 'home phone', 'personal email']
+  const labels = ['id', 'ksn id', 'first name', 'last name', 'cell phone', 'mobile phone', 'mobile', 'home phone', 'personal email']
   const headers = words.flatMap(word => {
     const suffix = words.find(other => other.x >= word.x + word.width - 1 &&
       other.x - word.x - word.width < word.height && Math.abs(word.y - other.y) < word.height * .55)
@@ -67,10 +67,11 @@ export function readLayout(tsv: string) {
     // Bullhorn places single-letter social icons immediately after the name.
     while (nameWords.length > 2 && /^[A-Z]$/.test(nameWords[nameWords.length - 1].text)) nameWords.pop()
   }
+  const mobileLabel = row.find(word => ['cell phone', 'mobile phone', 'mobile'].includes(word.label))?.label ?? 'cell phone'
   const contact: Contact = {
     bhNumber: headerId?.text || id,
     fullName: parseName(nameWords.map(word => word.text).join(' ')),
-    phone: parsePhone(value('cell phone')) || parsePhone(value('home phone')),
+    phone: parsePhone(value(mobileLabel)),
     email: parseEmail(value('personal email')),
   }
   function bounds(column: Word[]) {
@@ -82,11 +83,24 @@ export function readLayout(tsv: string) {
       bottom: Math.max(...column.map(word => word.y + word.height)),
     }
   }
+  function fieldBounds(label: string) {
+    const header = row.find(word => word.label === label)
+    if (!header || row.length < 2) return undefined
+    const next = row.find(word => word.x > header.x)
+    const detected = bounds(columnWords(label))
+    return {
+      left: header.x - Math.ceil(header.height / 3),
+      top: detected ? detected.top - Math.ceil(header.height / 3) : Math.floor(header.y + header.height * 1.3),
+      right: next ? next.x - Math.ceil(header.height / 3) : undefined,
+      bottom: detected ? detected.bottom + Math.ceil(header.height / 3) : Math.ceil(header.y + header.height * 3.8),
+    }
+  }
   return {
     contact,
     nameBounds: bounds(nameWords),
-    emailBounds: bounds(columnWords('personal email')),
-    phoneBounds: bounds(columnWords('home phone')) ?? bounds(columnWords('cell phone')),
+    emailBounds: fieldBounds('personal email'),
+    emailTextBounds: bounds(columnWords('personal email')),
+    mobileBounds: fieldBounds(mobileLabel),
   }
 }
 
@@ -100,12 +114,12 @@ export function parseName(text: string) {
 }
 
 export function parsePhone(text: string) {
-  const raw = text.replace(/[\s().-]/g, '')
+  const raw = text.replace(/[\s().\p{Pd}]/gu, '')
   return /^\+?\d{7,15}$/.test(raw) ? raw : ''
 }
 
 export function parseEmail(text: string) {
-  return text.replace(/\s/g, '').match(/^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/i)?.[0] ?? ''
+  return text.replace(/\s/g, '').match(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i)?.[0] ?? ''
 }
 
 export function formatContact(contact: Contact, reason: string) {

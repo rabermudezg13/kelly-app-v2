@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Celular y correo en Talent Contact
+- Estado: verificado localmente.
+- Cambios: lectura exclusiva de Cell Phone/Mobile, incluso con selección azul. El campo queda vacío si no se puede leer. El correo se relee en dos recortes y se avisa si las lecturas válidas difieren.
+- Verificación: harness completo aprobado. Chrome comprobó la captura de referencia, un celular resaltado con un número de casa distinto, celular vacío con teléfono de casa presente y un correo ficticio con punto, apóstrofo y alias.
+- Pendiente: comprobar el despliegue.
+- Referencia: rama `codex/talent-contact-copy`.
+
 ## 2026-12-09 — Fechas de nacimiento en PC List
 - Estado: verificado localmente.
 - Causa y cambio: los números de serie de Excel se interpretaban como nanosegundos desde 1970. Se convierten con el calendario 1900 o 1904 del libro, se devuelven como fechas sin hora y se muestran con el mismo día en Admin y PC List.

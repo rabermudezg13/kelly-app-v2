@@ -109,7 +109,8 @@ an image is pasted or opened. Tesseract uses its classic engine in a browser
 worker with same-origin static assets. Recognition work is bounded and canceled
 when the panel closes or a new image replaces the old one. Image and contact data
 are held in component memory. The full name comes from the large Bullhorn
-header beside the ID. The user reviews an editable table and explicitly copies
+header beside the ID. Phone comes exclusively from the mobile column. The
+worker rereads the email at two scales and flags conflicting results. The user reviews an editable table and explicitly copies
 a compact HTML table and plain text for Teams. No API calls or data persistence are
 needed for the contact workflow.
 
