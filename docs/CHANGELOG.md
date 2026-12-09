@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Fecha y hora de Miami en la tabla de Teams
+- Estado: verificado localmente.
+- Cambios: Copy for Teams registra la hora del clic en Miami y añade `MM/DD/YYYY, hh:mm AM/PM` al encabezado de la tabla y al texto plano. Si falla el portapapeles, la opción manual conserva la misma hora.
+- Verificación: pruebas de AM y PM, cruce de medianoche y horario de verano. Chrome comprobó los dos formatos y el respaldo manual con el navegador en otra zona horaria.
+- Pendiente: comprobar despliegue. El pegado en un chat real de Teams no se probó.
+- Referencia: rama `codex/talent-contact-miami-time`.
+
 ## 2026-12-09 — Estilo de la tabla de Talent Contact para Teams
 - Estado: verificado localmente.
 - Cambios: encabezado verde con el nombre, bordes suaves, etiquetas alineadas y motivo resaltado. La tabla sigue ocupando cinco filas y conserva la versión en texto plano.

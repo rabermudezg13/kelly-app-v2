@@ -122,7 +122,14 @@ export function parseEmail(text: string) {
   return text.replace(/\s/g, '').match(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i)?.[0] ?? ''
 }
 
-export function formatContact(contact: Contact, reason: string) {
+const miamiDateTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: true,
+})
+
+export function formatContact(contact: Contact, reason: string, copiedAt: Date) {
+  const timestamp = `${miamiDateTime.format(copiedAt).replace(/\s+/g, ' ')} Miami time`
   const rows = [...fields.map(([field, label]) => [label, contact[field].trim()]), ['Reason', reason.trim()]]
   const escape = (value: string) => value.replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -133,9 +140,9 @@ export function formatContact(contact: Contact, reason: string) {
     const background = label === 'Reason' ? '#eaf5ef' : '#ffffff'
     return `<tr><th scope="row" align="left" bgcolor="#f1f4f2" style="${cellStyle}background-color:#f1f4f2;color:#29443a;">${label}</th><td bgcolor="${background}" style="${cellStyle}background-color:${background};color:#182722;overflow-wrap:anywhere;">${escape(value)}</td></tr>`
   }).join('')
-  const header = `<tr><th colspan="2" align="left" bgcolor="#17604b" style="${cellStyle}background-color:#17604b;color:#ffffff;font-weight:bold;">${title}</th></tr>`
+  const header = `<tr><th colspan="2" align="left" bgcolor="#17604b" style="${cellStyle}background-color:#17604b;color:#ffffff;font-weight:bold;">${title}<br><span style="font-weight:normal;">${timestamp}</span></th></tr>`
   return {
-    text: rows.map(([label, value]) => `${label}: ${value}`).join('\n'),
+    text: [timestamp, ...rows.map(([label, value]) => `${label}: ${value}`)].join('\n'),
     html: `<table cellpadding="3" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;line-height:1.25"><tbody>${header}${details}</tbody></table>`,
   }
 }

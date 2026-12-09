@@ -102,7 +102,7 @@ Tests cover safe Drug Screening filenames, manual naming for Drug/Education/RFPI
 
 `npm run test:talent-contact` checks the spatial profile fields, large BH number
 versus the KSN ID, full name in the large header, mobile-only read with a distinct home number and
-escaped five-row clipboard table. Include names with J and I in browser fixtures. In Chrome,
+escaped five-row clipboard table, including Miami time in standard and daylight time. Include names with J and I in browser fixtures. In Chrome,
 verify that all seven dashboards open the lazy panel and do not fetch OCR assets
 before the first image. Paste a profile capture, check all editable fields, add a
 reason, and read back the two clipboard formats. Include a selected mobile number, a missing mobile with a populated home number, and email punctuation in the fixture. Check that leaving the tab

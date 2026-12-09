@@ -8,7 +8,7 @@ export default function TalentContact() {
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
-  const [manual, setManual] = useState(false)
+  const [manualCopyTime, setManualCopyTime] = useState<Date | null>(null)
   const request = useRef<AbortController>()
 
   const readImage = useCallback(async (file: File) => {
@@ -21,7 +21,7 @@ export default function TalentContact() {
     request.current = job
     setContact(blankContact)
     setReason('')
-    setManual(false)
+    setManualCopyTime(null)
     setBusy(true)
     setStatus('Reading the screenshot…')
     try {
@@ -65,25 +65,26 @@ export default function TalentContact() {
     setReason('')
     setBusy(false)
     setStatus('')
-    setManual(false)
+    setManualCopyTime(null)
   }
 
   async function copy() {
-    const {text, html} = formatContact(contact, reason)
+    const copiedAt = new Date()
+    const {text, html} = formatContact(contact, reason, copiedAt)
     try {
       await navigator.clipboard.write([new ClipboardItem({
         'text/html': new Blob([html], {type: 'text/html'}),
         'text/plain': new Blob([text], {type: 'text/plain'}),
       })])
-      setManual(false)
+      setManualCopyTime(null)
       setStatus('Copied. Paste into your Teams chat.')
     } catch {
       try {
         await navigator.clipboard.writeText(text)
-        setManual(false)
+        setManualCopyTime(null)
         setStatus('Copied as plain text. Paste into your Teams chat.')
       } catch {
-        setManual(true)
+        setManualCopyTime(copiedAt)
         setStatus('Clipboard access is unavailable. Select and copy the text below.')
       }
     }
@@ -124,9 +125,9 @@ export default function TalentContact() {
         onClick={() => void copy()}>Copy for Teams</button>
       <button type="button" onClick={clear} className="rounded border border-gray-300 px-4 py-2">Clear</button>
     </div>
-    {manual && <label className="block font-medium">Text to copy
+    {manualCopyTime && <label className="block font-medium">Text to copy
       <textarea readOnly rows={7} className="mt-2 block w-full rounded border p-2"
-        value={formatContact(contact, reason).text} onFocus={event => event.target.select()} />
+        value={formatContact(contact, reason, manualCopyTime).text} onFocus={event => event.target.select()} />
     </label>}
   </div>
 }
