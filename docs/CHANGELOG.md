@@ -15,6 +15,12 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Precisión del correo en Talent Contact
+- Estado: verificado localmente.
+- Cambios: segunda lectura específica del correo con el mismo worker clásico y un recorte de la columna.
+- Verificación: Chrome extrajo los cinco campos exactos de un perfil ficticio con texto azul. El motivo se copió con los datos.
+- Referencia: seguimiento del PR #31, integrado en `2bc32ef`.
+
 ## 2026-12-09 — Talent Contact para Teams
 - Estado: implementado en una rama aislada.
 - Objetivo y cambios: nueva pestaña en los siete dashboards para pegar el encabezado de un perfil, extraer el BH Number grande, nombre, apellido, teléfono y correo, y editar los resultados en una tabla. El motivo se añade abajo y Copy for Teams copia una tabla HTML con alternativa de texto.

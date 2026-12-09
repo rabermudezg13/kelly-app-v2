@@ -70,8 +70,9 @@ export async function recognizeContact(file: File, signal: AbortSignal) {
           })
           return (await created.recognize(crop)).data.text
         }
-        if (!contact.email && emailBounds) {
-          contact.email = parseEmail(await recognizeLine(emailBounds, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@._%+-'))
+        if (emailBounds) {
+          const email = await recognizeLine(emailBounds, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@._%+-')
+          contact.email = parseEmail(email) || contact.email
         }
         if (!contact.phone && phoneBounds) {
           contact.phone = parsePhone(await recognizeLine(phoneBounds, '+0123456789().-'))
