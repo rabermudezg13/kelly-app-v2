@@ -127,9 +127,15 @@ export function formatContact(contact: Contact, reason: string) {
   const escape = (value: string) => value.replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[char]!).replace(/\r?\n/g, '<br>')
+  const cellStyle = 'padding:3px 8px;border:1px solid #d5ddd9;vertical-align:top;'
+  const title = escape(contact.fullName.trim() || 'Talent Contact')
+  const details = [rows[0], ...rows.slice(2)].map(([label, value]) => {
+    const background = label === 'Reason' ? '#eaf5ef' : '#ffffff'
+    return `<tr><th scope="row" align="left" bgcolor="#f1f4f2" style="${cellStyle}background-color:#f1f4f2;color:#29443a;">${label}</th><td bgcolor="${background}" style="${cellStyle}background-color:${background};color:#182722;overflow-wrap:anywhere;">${escape(value)}</td></tr>`
+  }).join('')
+  const header = `<tr><th colspan="2" align="left" bgcolor="#17604b" style="${cellStyle}background-color:#17604b;color:#ffffff;font-weight:bold;">${title}</th></tr>`
   return {
     text: rows.map(([label, value]) => `${label}: ${value}`).join('\n'),
-    html: `<table cellpadding="2" cellspacing="0" style="font-size:12px;line-height:1.2"><tbody>${rows.map(([label, value]) =>
-      `<tr><th scope="row" align="left">${label}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>`,
+    html: `<table cellpadding="3" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;line-height:1.25"><tbody>${header}${details}</tbody></table>`,
   }
 }
