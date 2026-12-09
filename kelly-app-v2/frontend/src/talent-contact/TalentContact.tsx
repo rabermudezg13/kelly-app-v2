@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fields, formatContact, type Contact } from './core'
 
-const blankContact: Contact = {bhNumber: '', firstName: '', lastName: '', phone: '', email: ''}
+const blankContact: Contact = {bhNumber: '', fullName: '', phone: '', email: ''}
 
 export default function TalentContact() {
   const [contact, setContact] = useState(blankContact)

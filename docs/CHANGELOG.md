@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Nombre del encabezado y tabla compacta
+- Estado: verificado localmente.
+- Cambios: Talent Contact toma el nombre completo junto al número grande de Bullhorn y lo relee en un recorte con el mismo OCR clásico. La tabla de Teams agrupa nombre y apellido en una sola fila y usa menos espacio entre celdas.
+- Verificación: Chrome comprobó la captura de referencia y perfiles ficticios con iniciales J e I. Se revisaron los cuatro campos y el motivo en la tabla de cinco filas del portapapeles.
+- Pendiente: comprobación del despliegue.
+- Referencia: rama `codex/talent-contact-compact`.
+
 ## 2026-12-09 — Precisión del correo en Talent Contact
 - Estado: verificado localmente.
 - Cambios: segunda lectura específica del correo con el mismo worker clásico y un recorte de la columna.

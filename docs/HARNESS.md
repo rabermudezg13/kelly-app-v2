@@ -101,7 +101,8 @@ Tests cover safe Drug Screening filenames, manual naming for Drug/Education/RFPI
 ## Talent Contact
 
 `npm run test:talent-contact` checks the spatial profile fields, large BH number
-versus the KSN ID, cell versus home phone and escaped clipboard table. In Chrome,
+versus the KSN ID, full name in the large header, cell versus home phone and
+escaped five-row clipboard table. Include names with J and I in browser fixtures. In Chrome,
 verify that all seven dashboards open the lazy panel and do not fetch OCR assets
 before the first image. Paste a profile capture, check all editable fields, add a
 reason, and read back the two clipboard formats. Check that leaving the tab

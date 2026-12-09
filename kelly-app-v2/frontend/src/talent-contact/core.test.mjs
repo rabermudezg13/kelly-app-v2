@@ -17,22 +17,30 @@ const values = [[0,'23456789'], [90,'87654321'], [180,'Maia'], [218,'Rose'], [29
   [430,'+1'], [452,'(202)'], [490,'555-0148'], [580,'2025550180'], [730,'maia@example.test']]
 
 test('matches headings by position and prefers the large BH number and cell phone', () => {
-  const input = tsv([[10,22,[[55,'12345678']]], [55,12,headings], [77,13,values]])
+  const input = tsv([[10,22,[[55,'12345678'],[132,'Jillian'],[184,'Ibarra'],[237,'G'],[258,'in']]], [55,12,headings], [77,13,values]])
   assert.deepEqual(parseContact(input), {
-    bhNumber:'12345678', firstName:'Maia Rose', lastName:'Ruiz', phone:'+12025550148', email:'maia@example.test',
+    bhNumber:'12345678', fullName:'Jillian Ibarra', phone:'+12025550148', email:'maia@example.test',
   })
+})
+
+test('keeps compound names from the large header together', () => {
+  const input = tsv([[10,22,[[55,'12345678'],[130,'Ana'],[160,'María'],[205,'de'],[228,'la'],[251,'Cruz']]],
+    [55,12,headings], [77,13,values]])
+  assert.equal(parseContact(input).fullName, 'Ana María de la Cruz')
 })
 
 test('uses profile ID and home phone when the preferred values are missing', () => {
   const input = tsv([[40,12,headings], [62,13,values.filter(([x]) => x < 430 || x >= 580)]])
   const result = parseContact(input)
   assert.equal(result.bhNumber, '23456789')
+  assert.equal(result.fullName, '')
   assert.equal(result.phone, '2025550180')
   assert.equal(parseContact('').bhNumber, '')
 })
 
 test('creates plain text and an escaped table including the contact reason', () => {
   const result = formatContact(parseContact(''), 'Follow up <today>\nCall & confirm')
-  assert.match(result.text, /Contact reason: Follow up <today>\nCall & confirm$/)
-  assert.match(result.html, /<table.*Contact reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
+  assert.match(result.text, /Reason: Follow up <today>\nCall & confirm$/)
+  assert.equal(result.html.match(/<tr>/g).length, 5)
+  assert.match(result.html, /<table cellpadding="2".*Reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
 })
