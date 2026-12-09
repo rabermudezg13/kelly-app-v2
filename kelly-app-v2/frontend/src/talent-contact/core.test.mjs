@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatContact, readLayout } from './core.ts'
+import { formatContact, parseEmail, parsePhone, readLayout } from './core.ts'
 
 const parseContact = input => readLayout(input).contact
 
@@ -29,12 +29,12 @@ test('keeps compound names from the large header together', () => {
   assert.equal(parseContact(input).fullName, 'Ana María de la Cruz')
 })
 
-test('uses profile ID and home phone when the preferred values are missing', () => {
+test('uses profile ID and leaves phone blank when the mobile number is missing', () => {
   const input = tsv([[40,12,headings], [62,13,values.filter(([x]) => x < 430 || x >= 580)]])
   const result = parseContact(input)
   assert.equal(result.bhNumber, '23456789')
   assert.equal(result.fullName, '')
-  assert.equal(result.phone, '2025550180')
+  assert.equal(result.phone, '')
   assert.equal(parseContact('').bhNumber, '')
 })
 
@@ -43,4 +43,27 @@ test('creates plain text and an escaped table including the contact reason', () 
   assert.match(result.text, /Reason: Follow up <today>\nCall & confirm$/)
   assert.equal(result.html.match(/<tr>/g).length, 5)
   assert.match(result.html, /<table cellpadding="2".*Reason.*Follow up &lt;today&gt;<br>Call &amp; confirm.*<\/table>/)
+})
+
+test('keeps separate crop bounds when a highlighted cell is absent from the OCR words', () => {
+  const result = readLayout(tsv([[40,12,headings], [62,13,values.filter(([x]) => x < 430 || x >= 580)]]))
+  assert.equal(result.contact.phone, '')
+  assert.ok(result.mobileBounds.right < 580)
+  assert.ok(result.mobileBounds.top < 62 && result.mobileBounds.bottom > 75)
+})
+
+test('preserves phone prefixes and valid email punctuation in both clipboard formats', () => {
+  const phone = parsePhone('+1 (202) 555–0148')
+  const email = parseEmail("j.o'neill+pc@EXAMPLE.test")
+  assert.equal(phone, '+12025550148')
+  assert.equal(email, "j.o'neill+pc@EXAMPLE.test")
+  const result = formatContact({...parseContact(''), phone, email}, 'Test')
+  assert.match(result.text, /Phone: \+12025550148\nEmail: j\.o'neill\+pc@EXAMPLE\.test/)
+  assert.ok(result.html.includes('>+12025550148</td>'))
+  assert.ok(result.html.includes('>j.o&#39;neill+pc@EXAMPLE.test</td>'))
+})
+
+test('reads columns labeled Mobile Phone as the mobile number', () => {
+  const mobile = headings.map(([x, text]) => x === 430 ? [x, 'Mobile'] : x === 463 ? [478, text] : [x, text])
+  assert.equal(parseContact(tsv([[40,12,mobile], [62,13,values]])).phone, '+12025550148')
 })

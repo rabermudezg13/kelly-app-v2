@@ -2,9 +2,13 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Lectura de celular y correo en Talent Contact
+- Plan y estado: reproducir lectura incorrecta con captura ficticia, leer solo la columna de celular y comparar recortes de correo antes de copiar. Chrome y harness completo aprobados. Despliegue en verificación.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--celular-y-correo-en-talent-contact).
+
 ## 2026-12-09 — DOB en PC List
 - Plan: reproducir la conversión de números de serie Excel a 1970, verificar ambos calendarios y confirmar que las búsquedas muestran cada fecha original.
-- Estado: corregido en rama `codex/pc-list-dob`. Harness completo y pruebas .xls en SQLite con datos ficticios aprobados. Para recuperar registros ya afectados se requiere el Excel original.
+- Estado: PR #34 integrado en `c5ff242`. Railway y Vercel confirmaron el despliegue, y el backend respondió healthy. Chrome verificó PC List y Admin publicados con respuestas ficticias en hora de Miami. Harness completo y pruebas .xls en SQLite aprobados. El usuario informó que no tiene el Excel original. Railway confirmó que PostgreSQL de producción no tiene copias disponibles. La fecha guardada no permite recuperar el DOB, por lo que los registros no se modificaron.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--fechas-de-nacimiento-en-pc-list).
 
 ## 2026-12-09 — Nombre y tabla compacta de Talent Contact

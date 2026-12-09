@@ -26,12 +26,16 @@ export default function TalentContact() {
     setStatus('Reading the screenshot…')
     try {
       const { recognizeContact } = await import('./recognize')
-      const result = await recognizeContact(file, job.signal)
+      const {contact, review} = await recognizeContact(file, job.signal)
       if (job.signal.aborted) return
-      setContact(result)
-      setStatus(fields.every(([key]) => result[key])
-        ? 'Review the extracted information before copying.'
-        : 'Some fields could not be read. Complete them below or paste a closer crop of the profile header.')
+      setContact(contact)
+      if (review.length) {
+        setStatus(`Review the ${review.join(' and ')} against the screenshot before copying. The readings differed.`)
+      } else {
+        setStatus(fields.every(([key]) => contact[key])
+          ? 'Review the extracted information before copying.'
+          : 'Some fields could not be read. Complete them below or paste a closer crop of the profile header.')
+      }
     } catch {
       if (!job.signal.aborted) setStatus('This screenshot could not be read. Try a closer crop or enter the details below.')
     } finally {
