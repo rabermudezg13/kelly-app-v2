@@ -97,3 +97,12 @@ links and mobile layout. No production data writes.
 
 ## Manual Scanner (OCR removed, 2026-11-11)
 Tests cover safe Drug Screening filenames, manual naming for Drug/Education/RFPI, and PDF generation without the former OCR review checkbox. Backend startup confirms health200, retired OCR route404 and no Torch/Transformers/SentencePiece loaded. Old recognition/protocol tests were removed with the deleted feature. Browser: synthetic image, manual name, actual PDF download/readback; camera hardware remains device-specific. Smart Capture tests and browser-local OCR remain independent.
+
+## Talent Contact
+
+`npm run test:talent-contact` checks the spatial profile fields, large BH number
+versus the KSN ID, cell versus home phone and escaped clipboard table. In Chrome,
+verify that all seven dashboards open the lazy panel and do not fetch OCR assets
+before the first image. Paste a profile capture, check all editable fields, add a
+reason, and read back the two clipboard formats. Check that leaving the tab
+clears the draft. Use fictitious identities in fixtures and reports.

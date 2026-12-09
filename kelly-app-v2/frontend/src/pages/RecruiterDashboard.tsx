@@ -40,11 +40,12 @@ import StatisticsDashboard from './StatisticsDashboard'
 import EventManagement from '../components/EventManagement'
 import PCListCheck from '../components/PCListCheck'
 import TextTalentsPanel from '../components/TextTalentsPanel'
+import TalentContactPanel from '../components/TalentContactPanel'
 import AlfredPanel from '../components/AlfredPanel'
 import TrackerFrame from '../components/TrackerFrame'
 import * as XLSX from 'xlsx'
 
-type RecruiterTabType = 'sessions' | 'all-info-sessions' | 'new-hire-orientation' | 'fingerprints' | 'badges' | 'my-visits' | 'statistics' | 'chr' | 'event' | 'ksn-tool' | 'pc-check' | 'smart-capture' | 'dashtracker' | 'text-talents' | 'alfred'
+type RecruiterTabType = 'sessions' | 'all-info-sessions' | 'new-hire-orientation' | 'fingerprints' | 'badges' | 'my-visits' | 'statistics' | 'chr' | 'event' | 'ksn-tool' | 'pc-check' | 'smart-capture' | 'dashtracker' | 'text-talents' | 'talent-contact' | 'alfred'
 
 function RecruiterDashboard() {
   const { recruiterId } = useParams<{ recruiterId: string }>()
@@ -2168,6 +2169,7 @@ function RecruiterDashboard() {
               🔧 KSN Tool
             </button>
             <button aria-pressed={activeTab === 'text-talents'} onClick={() => setActiveTab('text-talents')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'text-talents' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>💬 Text Talents</button>
+            <button aria-pressed={activeTab === 'talent-contact'} onClick={() => setActiveTab('talent-contact')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'talent-contact' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>Talent Contact</button>
             <button aria-pressed={activeTab === 'alfred'} onClick={() => setActiveTab('alfred')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'alfred' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>▦ Alfred</button>
             <button
               aria-pressed={activeTab === 'pc-check'}
@@ -2185,11 +2187,12 @@ function RecruiterDashboard() {
 
         {/* Content */}
         <TextTalentsPanel active={activeTab === 'text-talents'} />
+        <TalentContactPanel active={activeTab === 'talent-contact'} />
         <AlfredPanel active={activeTab === 'alfred'} />
         {trackerOpened && <div hidden={activeTab !== 'dashtracker'}>
           <TrackerFrame key={recruiterId} src={`/dashtracker/index.html#${encodeURIComponent(JSON.stringify({id:recruiterId,name:recruiter.name,email:recruiter.email}))}`} />
         </div>}
-        {activeTab === 'alfred' || activeTab === 'text-talents' || activeTab === 'dashtracker' ? null : activeTab === 'smart-capture' ? (
+        {activeTab === 'alfred' || activeTab === 'text-talents' || activeTab === 'talent-contact' || activeTab === 'dashtracker' ? null : activeTab === 'smart-capture' ? (
           <iframe title="Kelly Smart Capture" src="/smart-capture.html" allow="clipboard-read" style={{width:'100%',height:'min(1100px, 90vh)',minHeight:700,border:0,borderRadius:18}} />
 
         ) : activeTab === 'ksn-tool' ? (

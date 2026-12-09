@@ -6,11 +6,12 @@ import PCListCheck from '../components/PCListCheck'
 import RecruiterManagement from '../components/RecruiterManagement'
 import DataArchiveManagement from '../components/DataArchiveManagement'
 import TextTalentsPanel from '../components/TextTalentsPanel'
+import TalentContactPanel from '../components/TalentContactPanel'
 import AlfredPanel from '../components/AlfredPanel'
 
 function AdminDashboard() {
   const navigate = useNavigate()
-  const [activeSection, setActiveSection] = useState<'dashboard'|'text-talents'|'alfred'>('dashboard')
+  const [activeSection, setActiveSection] = useState<'dashboard'|'text-talents' | 'talent-contact'|'alfred'>('dashboard')
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [showCreateForm, setShowCreateForm] = useState(false)
@@ -245,9 +246,11 @@ function AdminDashboard() {
         <div className="mb-6 flex flex-wrap gap-3" aria-label="Dashboard sections">
           <button aria-pressed={activeSection === 'dashboard'} onClick={()=>setActiveSection('dashboard')} className="rounded-lg bg-white px-6 py-3 font-semibold text-gray-900">Dashboard</button>
           <button aria-pressed={activeSection === 'text-talents'} onClick={()=>setActiveSection('text-talents')} className="rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white">💬 Text Talents</button>
+          <button aria-pressed={activeSection === 'talent-contact'} onClick={()=>setActiveSection('talent-contact')} className="rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white">Talent Contact</button>
           <button aria-pressed={activeSection === 'alfred'} onClick={()=>setActiveSection('alfred')} className="rounded-lg bg-white px-6 py-3 font-semibold text-gray-900">▦ Alfred</button>
         </div>
         <TextTalentsPanel active={activeSection === 'text-talents'} />
+        <TalentContactPanel active={activeSection === 'talent-contact'} />
         <AlfredPanel active={activeSection === 'alfred'} />
         <div hidden={activeSection !== 'dashboard'}>
         {/* Messages */}

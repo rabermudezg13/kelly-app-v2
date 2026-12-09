@@ -2,9 +2,14 @@
 
 Última actualización: 2026-12-09 (America/New_York).
 
+## 2026-12-09 — Talent Contact
+- Plan y aceptación: reutilizar los recursos de Smart Capture con OCR clásico, validar los cinco campos contra la captura y comprobar edición, motivo, copiado para Teams y carga diferida en los siete roles.
+- Estado: implementado en `codex/talent-contact`. Chrome confirmó los cinco valores exactos de la captura y el contenido HTML/texto del portapapeles. Harness completo aprobado y acceso comprobado en siete dashboards con perfiles ficticios. Sin pruebas dentro de un chat real de Teams.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--talent-contact-para-teams).
+
 ## 2026-12-09 — Ubicación de Payrate
 - Plan y alcance: mover la acción integrada a la cuadrícula de My workspace para los siete roles. Comprobar ubicación con preferencias nuevas y guardadas, búsqueda y texto exacto.
-- Estado: harness y Chrome local aprobados. Pendiente desplegar esta corrección. El PR #29 se publicó en `9a39bfe` con la ubicación inicial en la cabecera.
+- Estado: PR #30 integrado en `9aeb10f`. Harness y Chrome local aprobados. Vercel publicó la corrección y el archivo de Alfred de producción coincidió con la compilación probada localmente. El PR #29 se publicó en `9a39bfe` con la ubicación inicial en la cabecera.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--payrate-en-la-cuadrícula-de-my-workspace).
 
 ## 2026-12-09 — Payrate en Alfred

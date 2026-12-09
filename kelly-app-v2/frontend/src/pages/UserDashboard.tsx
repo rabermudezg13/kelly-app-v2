@@ -6,10 +6,11 @@ import CHRPage from './CHRPage'
 import StatisticsDashboard from './StatisticsDashboard'
 import PCListCheck from '../components/PCListCheck'
 import TextTalentsPanel from '../components/TextTalentsPanel'
+import TalentContactPanel from '../components/TalentContactPanel'
 import AlfredPanel from '../components/AlfredPanel'
 import InfoSessionProgressPage from './InfoSessionProgressPage'
 
-type TabType = 'info-session' | 'info-session-completed' | 'new-hire-orientation' | 'badges' | 'fingerprints' | 'my-visits' | 'statistics' | 'chr' | 'pc-check' | 'info-session-progress' | 'text-talents' | 'alfred'
+type TabType = 'info-session' | 'info-session-completed' | 'new-hire-orientation' | 'badges' | 'fingerprints' | 'my-visits' | 'statistics' | 'chr' | 'pc-check' | 'info-session-progress' | 'text-talents' | 'talent-contact' | 'alfred'
 
 function UserDashboard() {
   const [activeTab, setActiveTab] = useState<TabType>('info-session')
@@ -27,6 +28,7 @@ function UserDashboard() {
 
   useEffect(() => {
     checkAuth()
+    if (activeTab === 'talent-contact') return
     loadData()
     // Set up polling for live updates every 5 seconds
     const interval = setInterval(refreshDataInBackground, 5000)
@@ -1140,6 +1142,7 @@ function UserDashboard() {
               📝 CHR
             </button>
             <button aria-pressed={activeTab === 'text-talents'} onClick={() => setActiveTab('text-talents')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'text-talents' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>💬 Text Talents</button>
+            <button aria-pressed={activeTab === 'talent-contact'} onClick={() => setActiveTab('talent-contact')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'talent-contact' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>Talent Contact</button>
             <button aria-pressed={activeTab === 'alfred'} onClick={() => setActiveTab('alfred')} className={`px-6 py-3 font-semibold transition-colors ${activeTab === 'alfred' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>▦ Alfred</button>
             <button
               aria-pressed={activeTab === 'pc-check'}
@@ -1171,8 +1174,9 @@ function UserDashboard() {
 
         {/* Content */}
         <TextTalentsPanel active={activeTab === 'text-talents'} />
+        <TalentContactPanel active={activeTab === 'talent-contact'} />
         <AlfredPanel active={activeTab === 'alfred'} />
-        <div hidden={activeTab === 'text-talents' || activeTab === 'alfred'} className="bg-white rounded-lg shadow-lg p-6">
+        <div hidden={activeTab === 'text-talents' || activeTab === 'talent-contact' || activeTab === 'alfred'} className="bg-white rounded-lg shadow-lg p-6">
           {activeTab === 'info-session' && renderInfoSessionLive()}
           {activeTab === 'info-session-progress' && <InfoSessionProgressPage />}
           {activeTab === 'info-session-completed' && renderInfoSessionCompleted()}

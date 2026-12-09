@@ -13,7 +13,8 @@
     "test:capture": "node --experimental-strip-types --test src/smart-capture/*.test.mjs",
     "test:tracker": "node --test tests/dashtracker.test.mjs tests/scan-name.test.mjs",
     "test:text-talents": "node --experimental-strip-types --test src/text-talents/*.test.mjs",
-    "test:alfred": "node --experimental-strip-types --test src/alfred/core.test.mjs"
+    "test:alfred": "node --experimental-strip-types --test src/alfred/core.test.mjs",
+    "test:talent-contact": "node --experimental-strip-types --test src/talent-contact/core.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.1.1",

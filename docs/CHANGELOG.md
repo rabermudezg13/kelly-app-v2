@@ -15,6 +15,14 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-09 — Talent Contact para Teams
+- Estado: implementado en una rama aislada.
+- Objetivo y cambios: nueva pestaña en los siete dashboards para pegar el encabezado de un perfil, extraer el BH Number grande, nombre, apellido, teléfono y correo, y editar los resultados en una tabla. El motivo se añade abajo y Copy for Teams copia una tabla HTML con alternativa de texto.
+- Privacidad y rendimiento: OCR clásico de Tesseract en un worker local, cargado al pegar o abrir una imagen. La captura, los campos y el motivo no se guardan ni se transmiten. El worker termina al completar, cancelar o salir de la pestaña.
+- Verificación: pruebas de geometría de columnas, selección de identificador y teléfono y formateo seguro. Harness completo aprobado, con cero diagnósticos TypeScript nuevos. Chrome confirmó la apertura de la pestaña en siete dashboards con perfiles ficticios, los cinco campos exactos de la captura de referencia y el copiado HTML/texto.
+- Pendientes: CI y comprobación del despliegue. El pegado dentro de un chat real de Teams no se ejercitó.
+- Referencia: rama `codex/talent-contact`.
+
 ## 2026-12-09 — Payrate en la cuadrícula de My workspace
 - Estado: verificado localmente.
 - Objetivo y cambios: colocar Payrate como una tarjeta de copia en My workspace de Alfred en los siete dashboards. La tarjeta participa en la búsqueda y se muestra con las preferencias guardadas.
