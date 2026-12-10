@@ -15,6 +15,13 @@ estado cuando existan pruebas nuevas; conservar las limitaciones pendientes.
 - Referencia: commit o PR, cuando esté disponible.
 ```
 
+## 2026-12-10 — DOB compacto en PC List
+- Estado: verificado localmente.
+- Cambios: los valores numéricos de ocho dígitos se validan como `YYYYMMDD`, incluso cuando una celda vacía hace que Excel se lea como una columna de decimales.
+- Verificación: el harness comprueba la carga y búsqueda con fechas compactas, bisiestos, valores inválidos y números de serie en ambos calendarios de Excel.
+- Pendientes: comprobar despliegue y volver a cargar el archivo fuente para corregir el contenido de la lista existente.
+- Referencia: rama `codex/pc-list-compact-dob`.
+
 ## 2026-12-09 — Fecha y hora de Miami en la tabla de Teams
 - Estado: verificado localmente.
 - Cambios: Copy for Teams registra la hora del clic en Miami y añade `MM/DD/YYYY, hh:mm AM/PM` al encabezado de la tabla y al texto plano. Si falla el portapapeles, la opción manual conserva la misma hora.
