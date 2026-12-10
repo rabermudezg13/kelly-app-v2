@@ -1,9 +1,13 @@
 # Memoria del proyecto — Kelly App v2
 
-Última actualización: 2026-12-09 (America/New_York).
+Última actualización: 2026-12-10 (America/New_York).
+
+## 2026-12-10 — DOB `YYYYMMDD` en PC List
+- Plan y estado: reproducir la pérdida de DOB en una columna numérica de ocho dígitos, interpretar fechas completas y validar importación y búsqueda. Regresión reproducida antes del cambio y corregida. Pendiente confirmar el despliegue y recargar el Excel original.
+- Detalles: [bitácora](docs/CHANGELOG.md#2026-12-10--dob-compacto-en-pc-list).
 
 ## 2026-12-09 — Hora de Miami en Talent Contact
-- Plan y estado: añadir la hora del clic en Copy for Teams a la tabla de cinco filas y al texto plano. Verificado en Chrome con hora de Tokio, cruce de fecha y copia manual. Pendiente verificar el despliegue.
+- Plan y estado: añadir la hora del clic en Copy for Teams a la tabla de cinco filas y al texto plano. Verificado en Chrome con hora de Tokio, cruce de fecha y copia manual. PR #37 integrado en `bb86106` y publicado en Vercel. Chrome verificó la fecha y hora en el HTML y texto de producción, y el respaldo manual. El pegado en Teams quedó sin probar.
 - Detalles: [bitácora](docs/CHANGELOG.md#2026-12-09--fecha-y-hora-de-miami-en-la-tabla-de-teams).
 
 ## 2026-12-09 — Tabla para Teams

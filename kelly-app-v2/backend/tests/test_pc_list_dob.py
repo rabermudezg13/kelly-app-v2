@@ -90,3 +90,22 @@ def test_invalid_workbook_and_failed_commit_keep_existing_list(pc_list, monkeypa
     assert [(row.name, row.dob) for row in db.query(ExclusionList)] == [
         ("EXISTING TEST", date(1982, 5, 22))
     ]
+
+
+@pytest.mark.parametrize("epoch", [WINDOWS_EPOCH, MAC_EPOCH])
+def test_import_compact_dob_in_numeric_excel_column(pc_list, epoch):
+    client, _ = pc_list
+    rows = [
+        ("Avery Reed", 19850218),
+        ("Taylor Moss", 20000229),
+        ("Cameron Lake", 19930229),
+        ("Robin Brook", None),
+        ("Jamie Stone", to_excel(date(1979, 8, 22), epoch)),
+    ]
+    response = upload(client, rows, epoch)
+    assert response.status_code == 200
+    assert response.json()["added"] == len(rows)
+    query = client.post("/pc-list/search-bulk", json={"names": [name for name, _ in rows]})
+    assert [item["matches"][0]["dob"] for item in query.json()["results"]] == [
+        "1985-02-18", "2000-02-29", None, None, "1979-08-22",
+    ]

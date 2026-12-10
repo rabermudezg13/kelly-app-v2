@@ -105,7 +105,7 @@ def search_pc_list_bulk(
     }
 
 def parse_excel_dob(value: object, epoch: datetime) -> date | None:
-    """Read a calendar date or an Excel day serial in the workbook's date system."""
+    """Read a calendar date, a compact YYYYMMDD value, or an Excel day serial."""
     if pd.isna(value) or isinstance(value, bool):
         return None
     if isinstance(value, datetime):
@@ -125,6 +125,10 @@ def parse_excel_dob(value: object, epoch: datetime) -> date | None:
                 second = parser.parse(value, default=datetime(2004, 2, 2)).date()
                 return first if first == second else None
         if isinstance(value, Real) and isfinite(value) and value >= 1:
+            # Pandas can turn eight-digit text into numbers, or integers into
+            # floats when another row is blank. Both represent the same date.
+            if 10_000_000 <= value <= 99_999_999 and int(value) == value:
+                return datetime.strptime(str(int(value)), "%Y%m%d").date()
             if epoch == WINDOWS_EPOCH and 60 <= value < 61:
                 return None  # Excel reserves this serial for the nonexistent February 29, 1900.
             converted = from_excel(float(value), epoch=epoch)
